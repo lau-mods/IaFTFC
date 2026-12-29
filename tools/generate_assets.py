@@ -89,9 +89,9 @@ def sample(colors, t):
     f = pos-i
     return tuple(round(a*(1-f)+b*f) for a, b in zip(colors[i], colors[min(i+1,len(colors)-1)]))
 
-def recolor(shape, colors, fixed=()):
+def recolor(shape, colors, fixed=(), *, ramp=None):
     fixed = set(fixed)
-    own = palette(shape, fixed)
+    own = palette(shape, fixed) if ramp is None else ramp
     lookup = {c: sample(colors, i/(len(own)-1) if len(own)>1 else .5) for i,c in enumerate(own)}
     old = pixels(shape)
     out = Image.new('RGBA', shape.size)
@@ -164,13 +164,19 @@ def main():
         for kind, forms in FORMS.items():
             for form in forms:
                 relative = f'{kind}/metal/{form}/{metal}.png'
-                shape = load(SOURCES / 'iaftfc' / relative)
-                tone = load(SOURCES / f'tfc/{kind}/metal/{form}/wrought_iron.png')
-                if kind == 'block' and form == 'smooth':
-                    base_ingot = load(SOURCES / 'tfc/item/metal/ingot/wrought_iron.png')
-                    image = recolor_smooth(shape, original, base_ingot, tone)
+                if kind == 'item' and form == 'rod':
+                    shape = load(SOURCES / 'tfcm/item/metal/rod.png')
+                    tone = load(SOURCES / 'tfc/item/metal/ingot/wrought_iron.png')
+                    ramp = palette(load(SOURCES / 'tfc/item/metal/ingot/copper.png'))
+                    image = recolor(shape, normalize(palette(original), palette(tone)), ramp=ramp)
                 else:
-                    image = recolor(shape, normalize(palette(original), palette(tone)))
+                    shape = load(SOURCES / 'iaftfc' / relative)
+                    tone = load(SOURCES / f'tfc/{kind}/metal/{form}/wrought_iron.png')
+                    if kind == 'block' and form == 'smooth':
+                        base_ingot = load(SOURCES / 'tfc/item/metal/ingot/wrought_iron.png')
+                        image = recolor_smooth(shape, original, base_ingot, tone)
+                    else:
+                        image = recolor(shape, normalize(palette(original), palette(tone)))
                 target = ROOT / 'src/main/resources/assets/iaftfc/textures' / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 image.save(target)
