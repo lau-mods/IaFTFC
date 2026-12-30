@@ -76,6 +76,8 @@ public final class IaFTFC {
                     add("block.iaftfc.plant.fire_lily", "Fire Lily");
                     add("block.iaftfc.plant.frost_lily", "Frost Lily");
                     add("block.iaftfc.plant.lightning_lily", "Lightning Lily");
+                    add("tfc.jei.dragonbone_knapping", "Dragon Bone Knapping");
+                    add("tfc.jei.dragon_scale_knapping", "Dragon Scale Knapping");
                     add("item.iaftfc.dragonbone.axe_head", "Dragon Bone Axe Head");
                     add("item.iaftfc.dragonbone.hoe_head", "Dragon Bone Hoe Head");
                     add("item.iaftfc.dragonbone.pickaxe_head", "Dragon Bone Pickaxe Head");
@@ -127,7 +129,7 @@ public final class IaFTFC {
                             metalName + " Plated Stairs");
                         add("block.iaftfc.metal.anvil." + metal.getSerializedName(), metalName + " Anvil");
                         add("item.iaftfc.metal.bucket." + metal.getSerializedName(), "Molten " + metalName + " Bucket");
-                        add("fluid.tfc.metal." + metal.getSerializedName(), "Molten " + metalName);
+                        add("fluid.tfc.metal." + metal.getSerializedName(), metalName);
                     }
                 }
             });

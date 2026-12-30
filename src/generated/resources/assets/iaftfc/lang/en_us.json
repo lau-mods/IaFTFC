@@ -14,9 +14,9 @@
   "block.iaftfc.plant.fire_lily": "Fire Lily",
   "block.iaftfc.plant.frost_lily": "Frost Lily",
   "block.iaftfc.plant.lightning_lily": "Lightning Lily",
-  "fluid.tfc.metal.dragonsteel_fire": "Molten Fire Dragonsteel",
-  "fluid.tfc.metal.dragonsteel_ice": "Molten Ice Dragonsteel",
-  "fluid.tfc.metal.dragonsteel_lightning": "Molten Lightning Dragonsteel",
+  "fluid.tfc.metal.dragonsteel_fire": "Fire Dragonsteel",
+  "fluid.tfc.metal.dragonsteel_ice": "Ice Dragonsteel",
+  "fluid.tfc.metal.dragonsteel_lightning": "Lightning Dragonsteel",
   "iaftfc.configuration.dragonCaveSpacing": "Dragon cave spacing",
   "iaftfc.configuration.dragonRoostSpacing": "Dragon roost spacing",
   "item.iaftfc.dragonarmor_black_steel_body": "Black Steel Dragon Armor Body",
@@ -86,5 +86,7 @@
   "item.iaftfc.metal.unfinished_helmet.dragonsteel_ice": "Ice Dragonsteel Unfinished Helmet",
   "item.iaftfc.metal.unfinished_helmet.dragonsteel_lightning": "Lightning Dragonsteel Unfinished Helmet",
   "itemGroup.iaftfc.main": "Ice and Fire for TFC",
+  "tfc.jei.dragon_scale_knapping": "Dragon Scale Knapping",
+  "tfc.jei.dragonbone_knapping": "Dragon Bone Knapping",
   "tooltip.iaftfc.disabled": "[DISABLED]"
 }

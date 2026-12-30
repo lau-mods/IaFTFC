@@ -296,7 +296,7 @@ Fresh Waterがminecraft:waterと同様に有効となり、CEの氷内卵へ変�
 
 #### Description
 
-CE既存のDragon Scale Armor全12色について、Helmet、Chestplate、Leggings、Bootsの計48完成品をTFC Leather Knapping相当の5×5パターンで加工する。1回の完成に対応色のDragon Scaleを5枚消費する。元CEの作業台レシピはKnapping経路へ置換する。同じ色の鱗だけを有効とし、完成品のCE元レジストリID・性能は維持する。JEI等へ登録するカテゴリは共通のDragon Scale Knappingとして扱う。
+CE既存のDragon Scale Armor全12色について、Helmet、Chestplate、Leggings、Bootsの計48完成品をTFC Leather Knapping相当の5×5パターンで加工する。1回の完成に対応色のDragon Scaleを5枚消費する。元CEの作業台レシピはKnapping経路へ置換する。同じ色の鱗だけを有効とし、完成品のCE元レジストリID・性能は維持する。JEI等へ登録するカテゴリは全12色共通とし、JEIでは `Dragon Scale Knapping` と表示する。
 
 #### Acceptance Criteria
 
@@ -315,7 +315,7 @@ Expected Result:
 
 #### Description
 
-Dragon BoneをTFC Rock Knapping相当の5×5パターンで成形する。骨2本を操作開始条件とし、初回のKnapping操作で1本を消費する。Axe Head、Hoe Head、Pickaxe Head、Shovel Head、Sword Bladeを新規に成形し、対応するCE完成工具の組立材料とする。完成工具はCE元IDを使用する。組立時には旧IaFTFCに倣い `#c:bones/wither` を使用する。Dragon Fluteも専用パターンから製作する。Dragonbone Arrow・Bow、属性別Dragon Bone Sword等の既存用途は必要なTFC素材適合以外変更しない。
+Dragon BoneをTFC Rock Knapping相当の5×5パターンで成形する。JEIのカテゴリ名は `Dragon Bone Knapping` とする。骨2本を操作開始条件とし、初回のKnapping操作で1本を消費する。Axe Head、Hoe Head、Pickaxe Head、Shovel Head、Sword Bladeを新規に成形し、対応するCE完成工具の組立材料とする。完成工具はCE元IDを使用する。組立時には旧IaFTFCに倣い `#c:bones/wither` を使用する。Dragon Fluteも専用パターンから製作する。Dragonbone Arrow・Bow、属性別Dragon Bone Sword等の既存用途は必要なTFC素材適合以外変更しない。
 
 #### Acceptance Criteria
 

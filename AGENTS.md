@@ -55,10 +55,11 @@
 - 属性LilyのRegistryPlant・PlantBlock登録は `plant/IaFTFCPlant` と `plant/IaFTFCPlants`、クライアントの透過描画層登録は `plant/ElementalPlantClient`、TFC気候配置は `worldgen/ElementalPlacement`、元IaFのLily生成・Loot・Stewの限定上書きとTFC花タグは `datagen/ElementalWorldgenData`、植物モデルと表示名は `datagen/ElementalPlantAssets` と `LanguageProvider` から `runData` で生成する。TFC土壌で不足する場合だけ `mixin/ElementalFlowerSoilMixin` で補い、検証入口は `gametest/ElementalGameTests` と `tests/e2e/lilies.mjs` とする。
 - CE非ドラゴン構造物・Mobの自然生成無効化は `datagen/NonDragonWorldgenData` から `runData` で生成する。構造物Setのfrequency=0とBiome Modifierの `neoforge:none` 上書きを用い、許可リストと `gametest/NonDragonWorldgenGameTests` で配置候補・Biomeスポーン表・生成Feature・Dragon経路の維持を検証する。プレイヤー死亡時のGhost自動生成は `mixin/GhostDeathSpawnMixin` で抑止し、CEの死亡イベント内のドロップ処理とConfig値を維持する。
 - GameTestは固定シード0のTFC Overworldで実行し、`src/test/java/net/claustra01/iaftfc_test/mixin/GameTestWorldPresetMixin.java` をテスト用ワールド生成の入口とする。
+- Dragonsteel 3種の流体名は既存の `fluid.tfc.metal.dragonsteel_<属性>` を使い、英語は金属名のみとする。バケツ名には `Molten` を残す。
 - Dragonsteelの指定部品・Fluid・金床登録は `metal/Dragonsteel`、金属加工データと表示素材の生成は `datagen/DragonsteelData`、GameTest入口は `gametest/DragonsteelGameTests` とする。生成と検証には `./gradlew runData`、`./gradlew runGameTestServer` を使う。
 - DragonsteelのBlock Loot、採掘・金床タグ、2種のIngot Mold鋳造レシピは `DragonsteelData` から生成し、描画は `tests/e2e/dragonsteel.mjs` で確認する。
 - Dragon Forgeの既存レシピ上書き、旧Dragonsteel製法の無効化、完成装備の組み立て・加熱データは `DragonsteelData` から生成する。Forge本体は `gametest/DragonForgeGameTests`、完成装備は `gametest/DragonsteelGameTests`、Forge表示は `tests/e2e/dragon-forge.mjs` で検証する。
-- Dragonbone部品の登録は `knapping/DragonboneParts`、Knapping Type・レシピ・旧製法の無効化・表示素材の生成は `datagen/KnappingData` を入口とする。生成物は `./gradlew runData` で更新する。
+- Dragonbone部品の登録は `knapping/DragonboneParts`、Knapping Type・レシピ・旧製法の無効化・表示素材の生成は `datagen/KnappingData` を入口とする。KnappingのJEIカテゴリ名は `IaFTFC` の `LanguageProvider` で定義する。生成物は `./gradlew runData` で更新する。
 - DragonboneとDragonscaleのメニュー処理、組み立て、旧レシピの検証入口は `gametest/KnappingGameTests` とする。
 - Dragon Armorの登録は `dragonarmor/DragonArmor`、レシピ・レシピ無効化・モデルの生成は `datagen/DragonArmorData` とする。PNGは `src/main/resources/assets/iaftfc/textures/item/` と `src/main/resources/assets/iceandfire/textures/entity/dragon_armor/` に置く。装着・防御・エンティティテクスチャは新しい `DragonArmorMaterial` を持つCEの `DragonArmorItem` に接続し、Mixinは使わない。検証入口は `gametest/DragonArmorGameTests` と `tests/e2e/dragon-armor.mjs` とする。
 - Dragonのブレス・チャージによるTFC地形変換は `mixin/DragonBreathTerrainMixin` と `dragon/BreathTerrainConversion`、変換後のTFC物理タグは `datagen/TfcCompatData`、変換・griefing・崩落・地滑りの検証は `gametest/DragonBreathGameTests` を入口とする。TFCの既存カテゴリタグを参照し、CEのWorldEventと破壊判定は維持する。
